@@ -1,0 +1,48 @@
+{
+  "name": "vite-react-typescript-starter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "preview": "vite preview",
+    "test": "npm run test:ui && npm run test:api:all",
+    "test:ui": "cypress run --e2e --env testTarget=ui --spec cypress/e2e/emojiMart.cy.ts",
+    "test:api": "cypress run --e2e --env testTarget=api --config baseUrl=http://localhost:3001 --spec cypress/e2e/api-v2.cy.ts",
+    "test:api:all": "cypress run --e2e --env testTarget=api --config baseUrl=http://localhost:3001 --spec cypress/e2e/api-v*.cy.ts",
+    "test:component": "cypress run --component",
+    "test:all": "npm test && npm run test:component",
+    "test:api:playwright": "node ./node_modules/playwright/cli.js test --ui playwright/api-v3.spec.ts",
+    "start": "node server.js",
+    "cy:open": "cypress open",
+    "cy:open:emoji-mart": "cypress open --e2e --env testTarget=ui --spec cypress/e2e/emojiMart.cy.ts",
+    "cy:open:component": "cypress open --component --browser chrome"
+  },
+  "dependencies": {
+    "lucide-react": "^0.344.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.1",
+    "@playwright/test": "^1.65.2",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.18",
+    "cypress": "^14.0.1",
+    "eslint": "^9.9.1",
+    "eslint-plugin-chai-friendly": "^1.2.1",
+    "eslint-plugin-react-hooks": "^5.1.0-rc.0",
+    "eslint-plugin-react-refresh": "^0.4.11",
+    "globals": "^15.9.0",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.5.3",
+    "typescript-eslint": "^8.3.0",
+    "vite": "^5.4.2"
+  }
+}
